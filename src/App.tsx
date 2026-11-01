@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useRef, useState, useEffect } from "react";
 import { MotionConfig } from "framer-motion";
 import Header from "./components/common/Header";
 import WeatherGlobe from "./components/globe/WeatherGlobe";
@@ -19,7 +19,25 @@ interface Selection {
   camera: CameraRequest;
   settled: boolean;
 }
+type Theme = "light" | "dark";
 export default function App() {
+  const [theme, setTheme] = useState<Theme>(() => {
+  const savedTheme = localStorage.getItem("weather-theme");
+
+  return savedTheme === "dark" ? "dark" : "light";
+});
+
+useEffect(() => {
+  document.documentElement.dataset.theme = theme;
+
+  localStorage.setItem("weather-theme", theme);
+}, [theme]);
+
+const toggleTheme = useCallback(() => {
+  setTheme((current) =>
+    current === "light" ? "dark" : "light",
+  );
+}, []);
   const [view, setView] = useState<"welcome" | "exploring">("welcome");
   const [selection, setSelection] = useState<Selection | null>(null);
   const sequence = useRef(0);
@@ -93,6 +111,8 @@ export default function App() {
         <Header
           onSelect={(city) => choose(city, "search", city)}
           onLocate={() => void locate()}
+          theme={theme}
+          onToggleTheme={toggleTheme}
         />
         <main className={`dashboard ${selection ? "" : "earth-only"}`}>
           <WeatherGlobe

@@ -57,10 +57,22 @@ p {
   padding: 0 36px;
 }
 .header {
-  height: 100px;
+height: 100px;
   display: flex;
   align-items: center;
   gap: 32px;
+  
+  /* Kỹ thuật kéo header tràn viền bù lại phần padding của .app-shell */
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
+  
+  /* Thêm lại padding 2 bên cho nội dung bên trong header không bị dính sát mép */
+  padding: 0 36px;
+  box-sizing: border-box;
 }
 .brand {
   display: flex;
@@ -988,4 +1000,106 @@ p {
 [data-phase="welcome"] .globe-hint,
 [data-phase="locating"] .globe-hint {
   visibility: hidden;
+}
+
+/* =================================
+   DARK THEME
+================================= */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-main: #111c27;
+  --bg-light: #182633;
+  --bg-secondary: #1b2a38;
+  --bg-deep: #253644;
+  --bg-tertiary: var(--bg-deep);
+
+  --surface-glass: rgba(18, 32, 45, 0.65);
+  --surface-glass-hover: rgba(39, 57, 73, 0.82);
+  --surface-glass-strong: rgba(19, 35, 49, 0.82);
+  --surface-dark-glass: rgba(15, 27, 39, 0.65);
+
+  --text-primary: #e5edf4;
+  --text-secondary: #b5c4d1;
+  --text-muted: #92a5b5;
+
+  --border-soft: rgba(210, 230, 243, 0.13);
+  --border-light: rgba(210, 230, 243, 0.17);
+
+  --shadow-small: 0 10px 30px rgba(0, 0, 0, 0.18);
+  --shadow-soft: 0 20px 50px rgba(0, 0, 0, 0.22);
+  --shadow-panel: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(
+      circle at 15% 18%,
+      rgba(75, 112, 139, 0.12),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 82% 14%,
+      rgba(57, 111, 145, 0.12),
+      transparent 26%
+    ),
+    linear-gradient(
+      135deg,
+      var(--bg-main) 0%,
+      var(--bg-secondary) 55%,
+      var(--bg-deep) 100%
+    );
+
+  background-attachment: fixed;
+}
+
+:root[data-theme="dark"] .header {
+  background: rgba(13, 25, 37, 0.82);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="dark"] .search {
+  background: rgba(20, 35, 49, 0.78);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="dark"] .search-results,
+:root[data-theme="dark"] .search .search-results {
+  background: rgba(17, 30, 43, 0.97);
+  border-color: var(--border-soft);
+}
+
+:root[data-theme="dark"] .search-results [role="option"]:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .header button:hover:not(:disabled) {
+  background: var(--surface-glass-hover);
+}
+
+:root[data-theme="dark"] .onboarding-dialog {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+:root[data-theme="dark"] .onboarding-dialog::backdrop {
+  background: rgba(3, 10, 18, 0.58);
+}
+
+:root[data-theme="dark"] .onboarding-card {
+  background: rgba(18, 32, 46, 0.84);
+  border-color: var(--border-light);
+
+  --text-secondary: #c0ced9;
+  --text-muted: #a8bac8;
+}
+
+:root[data-theme="dark"] .secondary-button {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: var(--border-soft);
+  color: var(--text-primary);
+}
+
+:root[data-theme="dark"] .secondary-button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.13);
 }

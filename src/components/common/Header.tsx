@@ -1,12 +1,16 @@
-import { Globe2, Settings2, Moon, LocateFixed } from "lucide-react";
+import { Globe2, Settings2, Moon, Sun, LocateFixed } from "lucide-react";
 import LocationSearch from "../search/LocationSearch";
 import type { LocationData } from "../../types/weather";
 export default function Header({
   onSelect,
   onLocate,
+  theme,
+  onToggleTheme,
 }: {
   onSelect: (location: LocationData) => void;
   onLocate: () => void;
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
 }) {
   return (
     <header className="header">
@@ -38,12 +42,25 @@ export default function Header({
           <Settings2 size={19} />
         </button>
         <button
-          className="icon-button"
-          disabled
-          title="Theme switching coming soon"
-          aria-label="Dark theme"
+          className="icon-button theme-toggle"
+          onClick={onToggleTheme}
+          title={
+            theme === "light"
+              ? "Switch to dark mode"
+              : "Switch to light mode"
+          }
+          aria-label={
+             theme === "light"
+              ? "Switch to dark mode"
+              : "Switch to light mode"
+          }
+          aria-pressed={theme === "dark"}
         >
-          <Moon size={19} />
+          {theme === "light" ? (
+            <Moon size={19} />
+            ) : (
+            <Sun size={19} />
+         )}
         </button>
       </div>
     </header>
