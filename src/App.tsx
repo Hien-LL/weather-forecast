@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState, useEffect } from "react";
 import { MotionConfig } from "framer-motion";
+import { Analytics } from "@vercel/analytics/react";
 import Header from "./components/common/Header";
 import WeatherGlobe from "./components/globe/WeatherGlobe";
 import WeatherPanel from "./components/weather/WeatherPanel";
@@ -147,6 +148,7 @@ const toggleTheme = useCallback(() => {
           </span>
         </footer>
       </div>
+      <Analytics />
     </MotionConfig>
   );
 }
